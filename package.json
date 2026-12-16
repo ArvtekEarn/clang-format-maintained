@@ -1,0 +1,596 @@
+{
+  "name": "clang-format-maintained",
+  "displayName": "Clang-Format (Maintained)",
+  "description": "Format C, C++, CUDA, Objective-C, Java, JavaScript, TypeScript, C#, Protobuf, GLSL, HLSL, Metal, TableGen with clang-format. Maintained fork of xaver's Clang-Format: Windows EINVAL fix, .clang-format-ignore, .tsx/.mts, unsaved files, notebooks.",
+  "version": "1.10.0",
+  "publisher": "arvtekearn",
+  "author": "ArvtekEarn",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "galleryBanner": {
+    "color": "#0f2a4a",
+    "theme": "dark"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "clang-format",
+    "C++",
+    "C",
+    "formatter",
+    "CUDA",
+    "Objective-C",
+    "Protobuf",
+    "GLSL",
+    "LLVM",
+    "maintained",
+    "clang format"
+  ],
+  "bugs": {
+    "url": "https://github.com/ArvtekEarn/clang-format-maintained/issues"
+  },
+  "homepage": "https://github.com/ArvtekEarn/clang-format-maintained#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArvtekEarn/clang-format-maintained"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:csharp",
+    "onLanguage:objective-c",
+    "onLanguage:objective-cpp",
+    "onLanguage:java",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:proto",
+    "onLanguage:textproto",
+    "onLanguage:apex",
+    "onLanguage:glsl",
+    "onLanguage:hlsl",
+    "onLanguage:cuda",
+    "onLanguage:cuda-cpp",
+    "onLanguage:metal",
+    "onLanguage:tablegen",
+    "onLanguage:verilog",
+    "onLanguage:systemverilog",
+    "onLanguage:proto3"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the executable path and extra arguments are taken from your user settings only, never from the workspace.",
+      "restrictedConfigurations": [
+        "clang-format.executable",
+        "clang-format.executable.windows",
+        "clang-format.executable.linux",
+        "clang-format.executable.osx",
+        "clang-format.additionalArguments"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Clang-Format (Maintained)",
+      "properties": {
+        "clang-format.executable": {
+          "type": "string",
+          "default": "clang-format",
+          "scope": "machine-overridable",
+          "markdownDescription": "clang-format executable path. Placeholders: `${workspaceFolder}`, `${env:NAME}`, `${userHome}`, `~`. Default `clang-format`: looked up in PATH, then the copy bundled with Microsoft's C/C++ extension, then the usual LLVM install folders."
+        },
+        "clang-format.executable.windows": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "clang-format executable path on Windows. Placeholders: `${workspaceFolder}`, `${env:NAME}`, `${userHome}`, `~`. Default `clang-format`: looked up in PATH, then the copy bundled with Microsoft's C/C++ extension, then the usual LLVM install folders."
+        },
+        "clang-format.executable.linux": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "clang-format executable path on Linux. Placeholders: `${workspaceFolder}`, `${env:NAME}`, `${userHome}`, `~`. Default `clang-format`: looked up in PATH, then the copy bundled with Microsoft's C/C++ extension, then the usual LLVM install folders."
+        },
+        "clang-format.executable.osx": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "clang-format executable path on macOS. Placeholders: `${workspaceFolder}`, `${env:NAME}`, `${userHome}`, `~`. Default `clang-format`: looked up in PATH, then the copy bundled with Microsoft's C/C++ extension, then the usual LLVM install folders."
+        },
+        "clang-format.style": {
+          "type": "string",
+          "default": "file",
+          "scope": "resource",
+          "markdownDescription": "`-style=` value: `file`, `file:<path>` (relative to the workspace folder), `LLVM`, `Google`, `Chromium`, `Mozilla`, `WebKit`, `Microsoft`, `GNU` or inline `{key: value, ...}`."
+        },
+        "clang-format.fallbackStyle": {
+          "type": "string",
+          "default": "LLVM",
+          "scope": "resource",
+          "markdownDescription": "Used when `style` is `file` and no `.clang-format` is found: a predefined style (`LLVM`, `Google`, ..., `none`) or **`file:<path>` to a style file** (relative to the workspace folder)."
+        },
+        "clang-format.language.cpp.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format C++ with clang-format (applies without reloading)."
+        },
+        "clang-format.language.cpp.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for C++; empty = clang-format.style"
+        },
+        "clang-format.language.cpp.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for C++; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.c.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format C with clang-format (applies without reloading)."
+        },
+        "clang-format.language.c.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for C; empty = clang-format.style"
+        },
+        "clang-format.language.c.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for C; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.csharp.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format C# with clang-format (applies without reloading)."
+        },
+        "clang-format.language.csharp.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for C#; empty = clang-format.style"
+        },
+        "clang-format.language.csharp.fallbackStyle": {
+          "type": "string",
+          "default": "Microsoft",
+          "scope": "resource",
+          "description": "clang-format fallback style for C#; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.objective-c.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Objective-C with clang-format (applies without reloading)."
+        },
+        "clang-format.language.objective-c.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Objective-C; empty = clang-format.style"
+        },
+        "clang-format.language.objective-c.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Objective-C; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.objective-cpp.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Objective-C++ with clang-format (applies without reloading)."
+        },
+        "clang-format.language.objective-cpp.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Objective-C++; empty = clang-format.style"
+        },
+        "clang-format.language.objective-cpp.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Objective-C++; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.java.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Java with clang-format (applies without reloading)."
+        },
+        "clang-format.language.java.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Java; empty = clang-format.style"
+        },
+        "clang-format.language.java.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Java; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.javascript.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format JavaScript with clang-format (applies without reloading)."
+        },
+        "clang-format.language.javascript.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for JavaScript; empty = clang-format.style"
+        },
+        "clang-format.language.javascript.fallbackStyle": {
+          "type": "string",
+          "default": "google",
+          "scope": "resource",
+          "description": "clang-format fallback style for JavaScript; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.typescript.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format TypeScript with clang-format (applies without reloading)."
+        },
+        "clang-format.language.typescript.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for TypeScript; empty = clang-format.style"
+        },
+        "clang-format.language.typescript.fallbackStyle": {
+          "type": "string",
+          "default": "google",
+          "scope": "resource",
+          "description": "clang-format fallback style for TypeScript; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.javascriptreact.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format JavaScript React (.jsx) with clang-format (applies without reloading)."
+        },
+        "clang-format.language.javascriptreact.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for JavaScript React (.jsx); empty = clang-format.style"
+        },
+        "clang-format.language.javascriptreact.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for JavaScript React (.jsx); empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.typescriptreact.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format TypeScript React (.tsx) with clang-format (applies without reloading)."
+        },
+        "clang-format.language.typescriptreact.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for TypeScript React (.tsx); empty = clang-format.style"
+        },
+        "clang-format.language.typescriptreact.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for TypeScript React (.tsx); empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.json.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format JSON with clang-format (applies without reloading)."
+        },
+        "clang-format.language.json.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for JSON; empty = clang-format.style"
+        },
+        "clang-format.language.json.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for JSON; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.jsonc.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format JSON with Comments with clang-format (applies without reloading)."
+        },
+        "clang-format.language.jsonc.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for JSON with Comments; empty = clang-format.style"
+        },
+        "clang-format.language.jsonc.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for JSON with Comments; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.proto.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Protobuf with clang-format (applies without reloading)."
+        },
+        "clang-format.language.proto.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Protobuf; empty = clang-format.style"
+        },
+        "clang-format.language.proto.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Protobuf; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.textproto.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Text Protobuf with clang-format (applies without reloading)."
+        },
+        "clang-format.language.textproto.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Text Protobuf; empty = clang-format.style"
+        },
+        "clang-format.language.textproto.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Text Protobuf; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.apex.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Apex with clang-format (applies without reloading)."
+        },
+        "clang-format.language.apex.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Apex; empty = clang-format.style"
+        },
+        "clang-format.language.apex.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Apex; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.glsl.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format GLSL with clang-format (applies without reloading)."
+        },
+        "clang-format.language.glsl.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for GLSL; empty = clang-format.style"
+        },
+        "clang-format.language.glsl.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for GLSL; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.hlsl.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format HLSL with clang-format (applies without reloading)."
+        },
+        "clang-format.language.hlsl.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for HLSL; empty = clang-format.style"
+        },
+        "clang-format.language.hlsl.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for HLSL; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.cuda.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format CUDA with clang-format (applies without reloading)."
+        },
+        "clang-format.language.cuda.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for CUDA; empty = clang-format.style"
+        },
+        "clang-format.language.cuda.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for CUDA; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.cuda-cpp.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format CUDA C++ with clang-format (applies without reloading)."
+        },
+        "clang-format.language.cuda-cpp.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for CUDA C++; empty = clang-format.style"
+        },
+        "clang-format.language.cuda-cpp.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for CUDA C++; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.metal.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format Metal with clang-format (applies without reloading)."
+        },
+        "clang-format.language.metal.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Metal; empty = clang-format.style"
+        },
+        "clang-format.language.metal.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Metal; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.tablegen.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format TableGen with clang-format (applies without reloading)."
+        },
+        "clang-format.language.tablegen.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for TableGen; empty = clang-format.style"
+        },
+        "clang-format.language.tablegen.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for TableGen; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.verilog.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format Verilog with clang-format (applies without reloading)."
+        },
+        "clang-format.language.verilog.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for Verilog; empty = clang-format.style"
+        },
+        "clang-format.language.verilog.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for Verilog; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.language.systemverilog.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format SystemVerilog with clang-format (applies without reloading)."
+        },
+        "clang-format.language.systemverilog.style": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format style for SystemVerilog; empty = clang-format.style"
+        },
+        "clang-format.language.systemverilog.fallbackStyle": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "clang-format fallback style for SystemVerilog; empty = clang-format.fallbackStyle"
+        },
+        "clang-format.assumeFilename": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "File name clang-format assumes for the code it reads (finds `.clang-format`, picks the language). Relative paths start at the workspace folder. Placeholders: `${file}`, `${fileDirname}`, `${fileNoExtension}`, `${fileBasename}`, `${fileBasenameNoExtension}`, `${fileExtname}`, `${workspaceFolder}`. Empty = the document's own path (with the right extension added for .tsx/.jsx/.mts/.cts/.txtpb, which clang-format would otherwise format as C++)."
+        },
+        "clang-format.additionalArguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine-overridable",
+          "markdownDescription": "Extra command-line arguments, e.g. `[\"--sort-includes=false\"]`."
+        },
+        "clang-format.respectIgnoreFile": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Skip files listed in the nearest `.clang-format-ignore` (clang-format itself ignores it for editor input)."
+        },
+        "clang-format.showOutput": {
+          "type": "string",
+          "enum": [
+            "onError",
+            "never"
+          ],
+          "default": "onError",
+          "markdownDescription": "`onError`: show a notification with a *Show Output* button when formatting fails. `never`: only log to the Clang-Format output channel."
+        },
+        "clang-format.timeout": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 1000,
+          "description": "Milliseconds before a clang-format run is stopped."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "clang-format.showExecutable",
+        "title": "Show Executable and Version",
+        "category": "Clang-Format"
+      },
+      {
+        "command": "clang-format.useAsDefaultFormatter",
+        "title": "Use the Maintained Fork as Default Formatter (replace xaver.clang-format)",
+        "category": "Clang-Format"
+      }
+    ],
+    "languages": [
+      {
+        "id": "yaml",
+        "filenames": [
+          ".clang-format",
+          "_clang-format",
+          ".clang-tidy"
+        ]
+      },
+      {
+        "id": "ignore",
+        "filenames": [
+          ".clang-format-ignore"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --minify --platform=node --target=node18 --format=cjs --external:vscode --outfile=dist/extension.js",
+    "build:test": "esbuild src/args.ts src/executable.ts src/ignore.ts src/replacements.ts src/vars.ts --platform=node --target=node18 --format=cjs --outdir=out-test",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "npm run build:test && node --test test/",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-yarn -o clang-format-maintained.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "~1.88.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
