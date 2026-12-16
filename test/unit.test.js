@@ -89,10 +89,11 @@ function tmpTree(files) {
 const realFs = { exists: p => fs.existsSync(p) && fs.statSync(p).isFile(), read: p => fs.readFileSync(p, 'utf8') };
 
 const IGNORE_TREE = {
-  '.clang-format-ignore': '# generated code\nthird_party/*\n*.pb.cc\ngen/**\n!gen/keep.cpp\n\nsrc/legacy?.cpp\n/abs-never-matches/*\n',
+  '.clang-format-ignore': '# generated code\nthird_party/*\n*.pb.cc\ngen/**\n\nsrc/legacy?.cpp\n/abs-never-matches/*\n',
   'third_party/x.cpp': 'int  x;\n', 'third_party/deep/y.cpp': 'int  y;\n', 'a.pb.cc': 'int  a;\n', 'sub/b.pb.cc': 'int  b;\n',
   'gen/k/z.cpp': 'int  z;\n', 'gen/keep.cpp': 'int  k;\n', 'src/legacy1.cpp': 'int  l;\n', 'src/legacy10.cpp': 'int  m;\n',
   'src/main.cpp': 'int  main();\n', 'other/.clang-format-ignore': '', 'other/c.pb.cc': 'int  c;\n',
+  'neg/.clang-format-ignore': '# only keep.cpp is formatted\n!keep.cpp\n', 'neg/keep.cpp': 'int  k;\n', 'neg/other.cpp': 'int  o;\n',
 };
 
 test('.clang-format-ignore: nearest file, comments, negation, ? and * not crossing /, relative to its folder (#167)', () => {
@@ -102,8 +103,10 @@ test('.clang-format-ignore: nearest file, comments, negation, ? and * not crossi
   assert.strictEqual(ig('third_party/deep/y.cpp'), false); // * does not cross /
   assert.strictEqual(ig('a.pb.cc'), true);
   assert.strictEqual(ig('sub/b.pb.cc'), false);            // pattern is relative to the ignore file's folder
-  assert.strictEqual(ig('gen/k/z.cpp'), true);             // ** (our extension)
-  assert.strictEqual(ig('gen/keep.cpp'), false);           // ! negation, last match wins
+  assert.strictEqual(ig('gen/k/z.cpp'), true);             // ** crosses /
+  assert.strictEqual(ig('gen/keep.cpp'), true);
+  assert.strictEqual(ig('neg/keep.cpp'), false);           // ! line: what it matches is kept...
+  assert.strictEqual(ig('neg/other.cpp'), true);           // ...and everything else is ignored, as clang-format does
   assert.strictEqual(ig('src/legacy1.cpp'), true);
   assert.strictEqual(ig('src/legacy10.cpp'), false);
   assert.strictEqual(ig('src/main.cpp'), false);
@@ -113,7 +116,7 @@ test('.clang-format-ignore: nearest file, comments, negation, ? and * not crossi
 
 test('.clang-format-ignore: same answers as clang-format itself on files given on its command line', { skip: CF_MAJOR < 18 && 'needs clang-format 18+' }, () => {
   const root = tmpTree(IGNORE_TREE);
-  for (const rel of Object.keys(IGNORE_TREE).filter(r => /\.(cpp|cc)$/.test(r) && !r.startsWith('gen/k'))) {
+  for (const rel of Object.keys(IGNORE_TREE).filter(r => /\.(cpp|cc)$/.test(r))) {
     const out = cp.execFileSync(CF, [path.join(root, rel)], { encoding: 'utf8' });
     assert.strictEqual(isIgnored(path.join(root, rel), realFs).ignored, out === '', rel);
   }

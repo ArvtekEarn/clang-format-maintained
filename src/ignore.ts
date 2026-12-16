@@ -1,7 +1,9 @@
 // .clang-format-ignore (clang-format 18+), applied by us because clang-format ignores it when the code comes on stdin
 // (upstream #167). Same rules as clang-format: the nearest .clang-format-ignore up from the file's folder is used;
 // blank lines and lines starting with # are skipped; a pattern is relative to the ignore file's folder (or absolute
-// when it starts with /); glob syntax with * ? [...] where * does not cross / (** does: our extension); a leading ! negates; the last match wins.
+// when it starts with /); glob syntax with * ? [...] where * does not cross / (** does); a leading ! negates. As in clang-format (checked
+// against clang-format 21.1.8), a file is ignored as soon as one line decides so: a plain line that matches it, or a
+// ! line that does not match it. A ! line never un-ignores a file that an earlier or later line ignores.
 import * as path from 'path';
 
 export interface IgnoreFs { exists: (p: string) => boolean; read: (p: string) => string }
@@ -43,7 +45,6 @@ export function isIgnored(file: string, fs: IgnoreFs): { ignored: boolean; by?: 
   if (!ignoreFile) { return { ignored: false }; }
   const base = path.dirname(ignoreFile).split(path.sep).join('/');
   const target = file.split(path.sep).join('/');
-  let ignored = false;
   for (let line of fs.read(ignoreFile).split(/\r?\n/)) {
     line = line.trim();
     if (!line || line.startsWith('#')) { continue; }
@@ -54,7 +55,7 @@ export function isIgnored(file: string, fs: IgnoreFs): { ignored: boolean; by?: 
     if (/^[A-Za-z]:/.test(target) && pattern.startsWith('/') && !/^\/[A-Za-z]:/.test(pattern) && line.startsWith('/')) {
       pattern = target.slice(0, 2) + pattern; // "/x" on Windows = same drive
     }
-    if (globToRegExp(pattern).test(target)) { ignored = !neg; }
+    if (globToRegExp(pattern).test(target) !== neg) { return { ignored: true, by: ignoreFile }; }
   }
-  return { ignored, by: ignored ? ignoreFile : undefined };
+  return { ignored: false };
 }
