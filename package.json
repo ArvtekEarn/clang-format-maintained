@@ -1,6 +1,6 @@
 {
   "name": "clang-format-maintained",
-  "displayName": "Clang-Format (Maintained) - C and C++ Formatter",
+  "displayName": "Clang-Format (Maintained)",
   "description": "Format C and C++ code with clang-format and your .clang-format file; also CUDA, Objective-C, Java, JavaScript, TypeScript, C#, Protobuf, GLSL, HLSL, Metal, TableGen. Maintained fork of xaver's Clang-Format: Windows EINVAL fix, .clang-format-ignore, .tsx/.mts, unsaved files, notebooks.",
   "version": "1.10.1",
   "publisher": "arvtekearn",

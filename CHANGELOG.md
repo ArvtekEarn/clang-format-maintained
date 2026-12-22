@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [1.10.1] - 2026-12-22
-- Store listing: clearer name, description and keywords, so the extension is easier to find. No code change.
+- Store listing: clearer description and keywords, so the extension is easier to find. No code change.
 
 ## [1.10.0] - 2026-12-16 (maintained fork, arvtekearn.clang-format-maintained)
 ### Fixed
