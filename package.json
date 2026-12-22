@@ -1,8 +1,8 @@
 {
   "name": "clang-format-maintained",
-  "displayName": "Clang-Format (Maintained)",
-  "description": "Format C, C++, CUDA, Objective-C, Java, JavaScript, TypeScript, C#, Protobuf, GLSL, HLSL, Metal, TableGen with clang-format. Maintained fork of xaver's Clang-Format: Windows EINVAL fix, .clang-format-ignore, .tsx/.mts, unsaved files, notebooks.",
-  "version": "1.10.0",
+  "displayName": "Clang-Format (Maintained) - C and C++ Formatter",
+  "description": "Format C and C++ code with clang-format and your .clang-format file; also CUDA, Objective-C, Java, JavaScript, TypeScript, C#, Protobuf, GLSL, HLSL, Metal, TableGen. Maintained fork of xaver's Clang-Format: Windows EINVAL fix, .clang-format-ignore, .tsx/.mts, unsaved files, notebooks.",
+  "version": "1.10.1",
   "publisher": "arvtekearn",
   "author": "ArvtekEarn",
   "license": "MIT",
@@ -17,19 +17,7 @@
   "categories": [
     "Formatters"
   ],
-  "keywords": [
-    "clang-format",
-    "C++",
-    "C",
-    "formatter",
-    "CUDA",
-    "Objective-C",
-    "Protobuf",
-    "GLSL",
-    "LLVM",
-    "maintained",
-    "clang format"
-  ],
+  "keywords": ["clang-format", "clang format", "clang", "c++ formatter", "c formatter", "format c++", "cpp", "C++", "C", "formatter", "CUDA", "Objective-C", "Protobuf", "GLSL", "LLVM", "maintained"],
   "bugs": {
     "url": "https://github.com/ArvtekEarn/clang-format-maintained/issues"
   },
